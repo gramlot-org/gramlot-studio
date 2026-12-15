@@ -25,3 +25,15 @@ untouched. No application deployment or core release is part of this move.
 - Pending owner decision: remove the gray frame from secondary tabs such
   as Shape, Limits and Application, retaining bold active text, underline
   and a thin divider. The proposal has not been approved.
+
+## Verification at transfer
+
+The owner selected “GitHub gramlot-org/gramlot-studio pubblico”. The
+public repository uses develop. The local core changes are separate and
+unpublished. A fresh clone requires a compatible built core checkout.
+
+Both builds, ten unit tests, check-theme.mjs and check-style.mjs passed.
+The standalone build matched the earlier output after accounting for
+module paths. The Component Designer check-page.mjs test stopped at
+“Missing live preview: gramlot-bar-code” in both the previous workspace
+and this repository. Remaining components in that check are unverified.
