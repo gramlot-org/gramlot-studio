@@ -1,0 +1,23 @@
+{
+  "name": "gramlot-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:theme": "node build.mjs --theme-only",
+    "test": "node --test *.test.mjs",
+    "test:standalone": "node check-theme.mjs --theme-only && node check-style.mjs --theme-only",
+    "test:page": "node check-page.mjs",
+    "test:theme": "node check-theme.mjs && node check-style.mjs"
+  },
+  "dependencies": {
+    "@genrojs/bag": "*",
+    "@asqueel/asqueel-js": "*",
+    "acorn": "8.19.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.65.2",
+    "wa-sqlite": "1.0.0"
+  }
+}

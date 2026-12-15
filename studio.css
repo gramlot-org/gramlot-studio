@@ -1,0 +1,55 @@
+body {margin:0}
+.studio {background:var(--gramlot-surface);color:var(--gramlot-ink)}
+.mast {display:flex;align-items:center;gap:1.2rem;padding:1.1rem 1.4rem;background:var(--gramlot-surface-subtle);border-bottom:1px solid var(--gramlot-border)}
+.mast strong {font-size:1.3rem;letter-spacing:-.03em}
+.product {border-left:1px solid var(--gramlot-border);padding-left:1.2rem}
+.summary {margin-left:auto;font-size:.92em;color:var(--gramlot-text-secondary)}
+.rail {background:var(--gramlot-surface-subtle);padding:1rem;gap:.8rem;flex:0 0 clamp(14rem,22%,25rem);border-right:1px solid var(--gramlot-border)}
+.methods {flex:0 0 30%;border-right:1px solid var(--gramlot-border);margin-right:1rem}
+.workspace {min-width:0;min-height:0}
+.detail {padding:1.4rem 1.6rem}
+.eyebrow {color:var(--gramlot-action);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.83rem}
+.detail h2 {margin:.3rem 0;font-size:1.8rem;letter-spacing:-.03em}
+.description {margin:.1rem 0 1.2rem}
+.hint {padding:.85rem 0;color:var(--gramlot-text-secondary)}
+.impact {padding:1rem 1.2rem;border-top:2px solid var(--gramlot-action);background:var(--gramlot-surface-subtle);max-height:24%;overflow:auto}
+.impact div {line-height:1.6;margin-top:.35rem;overflow-wrap:anywhere}
+.source-code {margin:0;overflow:auto;white-space:pre;tab-size:4;line-height:1.55;user-select:text}
+@media(max-width:680px){.summary{display:none}.mast{gap:.65rem;padding:.7rem}.product{padding-left:.65rem}.detail,.rail{padding:.5rem}.detail h2{font-size:1.25rem}.description{max-height:4rem;overflow:auto}}
+@media(max-width:760px){
+  .workspace {flex-direction:column}
+  .rail,.methods {flex:0 0 22dvh;min-height:0;border-bottom:1px solid var(--gramlot-border);border-right:0;margin:0}
+  .detail {padding:.6rem}
+  .detail gramlot-grid {min-width:640px}
+  .description {margin-bottom:.4rem}
+  .impact {padding:.55rem}
+}
+
+.studio-shell {display:flex;height:100dvh}
+.studio-canvas {flex:1;min-width:0}
+.studio-nav {background:var(--gramlot-color-bg-container);display:flex;flex-direction:column;align-items:center;gap:9px;padding:18px 10px;color:var(--gramlot-color-text-secondary)}
+.studio-nav strong {display:grid;place-items:center;font:bold 24px/1 system-ui;letter-spacing:-.08em;color:var(--gramlot-color-primary-ink);background:var(--gramlot-color-primary);width:36px;height:36px;border-radius:12px 12px 12px 2px;margin-bottom:20px}
+.studio-link {color:inherit;display:grid;place-items:center;width:42px;height:42px;border-radius:12px}
+.studio-nav a:hover {background:var(--gramlot-color-fill-secondary);color:var(--gramlot-color-text)}
+.studio-link[aria-current] {background:var(--gramlot-state-selected-background,var(--gramlot-color-secondary-bg));color:var(--gramlot-state-selected-icon,var(--gramlot-color-secondary-bg-ink))}
+.studio-link[aria-disabled] {color:var(--gramlot-state-disabled-color,var(--gramlot-color-text));opacity:var(--gramlot-sys-state-disabled-state-layer-opacity,.38)}
+.studio-symbol {width:23px;height:23px;background:currentColor;mask:var(--studio-icon) center/contain no-repeat}
+@media(max-width:680px){
+  .studio-shell {flex-direction:column}
+  .studio-nav {flex-direction:row;padding:6px 10px;gap:4px}
+  .studio-link {width:36px;height:36px}
+  .studio-nav strong {width:30px;height:30px;margin:0 6px 0 0}
+  .studio-canvas {min-height:0}
+  .studio-shell .studio-canvas>.studio,.studio-shell .studio-canvas>.td-page {height:100%!important}
+}
+
+.example-bar {display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;padding:.8rem 0}
+.example-bar select {max-width:22rem}
+.example-form {flex:0 0 clamp(16rem,32%,25rem);gap:.65rem;padding:1rem;background:var(--gramlot-surface-subtle)}
+.example-form .hint {padding:0;line-height:1.55;overflow-wrap:anywhere}
+.example-fields>div,.example-fields label {display:flex;flex-direction:column;gap:.45rem}
+.example-fields>div {gap:.8rem}
+.example-fields select {width:100%}
+.example-sample {padding:1.2rem;border:1px solid var(--gramlot-border)}
+.example-status {overflow-wrap:anywhere}
+@media(max-width:760px){.example-form {flex:0 0 42%;padding:.5rem}}
