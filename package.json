@@ -11,13 +11,14 @@
     "test:theme": "node check-theme.mjs && node check-style.mjs"
   },
   "dependencies": {
+    "@asqueel/asqueel-compiler": "^0.1.2",
+    "@asqueel/asqueel-js": "^0.12.1",
     "@genrojs/bag": "*",
-    "@asqueel/asqueel-js": "*",
-    "acorn": "8.19.0"
+    "acorn": "^8.19.2"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
-    "playwright": "1.65.2",
+    "playwright": "^1.66.1",
     "wa-sqlite": "1.0.0"
   }
 }

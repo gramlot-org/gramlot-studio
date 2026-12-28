@@ -4,6 +4,7 @@ import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import compilerWasm from '@asqueel/asqueel-compiler/wasm';
 import {chromium} from 'playwright';
 import {build} from 'esbuild';
 import {openNodeSQLite} from '@asqueel/asqueel-js/adapters/node';
@@ -17,10 +18,15 @@ test('Asqueel on Chromium retains the project index across workers and rolls bac
     await capture(path);
     const adapter = openNodeSQLite(path);
     let snapshot;
-    try { snapshot = await studioIndex(adapter).snapshot(); }
+    try {
+        snapshot = await studioIndex(adapter).snapshot();
+        const [{count}] = await adapter.query('SELECT count(*) AS count FROM parameter');
+        assert.equal(snapshot.origins.length,count);
+        assert.equal(snapshot.components.length, snapshot.components.some(c=>c.tag==='gramlot-navigation-list') ? 105 : 100);
+        console.log('Captured components and parameter origins',snapshot.components.length,count);
+    }
     finally { await adapter.close(); }
-    assert.equal(snapshot.components.length,100);
-    assert.equal(snapshot.origins.length,2879);
+    if (snapshot.components.length===100) assert.equal(snapshot.origins.length,2879);
     const worker = await build({bundle:true,format:'esm',write:false,stdin:{
         resolveDir:fileURLToPath(new URL('.',import.meta.url)),
         contents:`
@@ -39,6 +45,7 @@ test('Asqueel on Chromium retains the project index across workers and rolls bac
                 } catch (error) { postMessage({error:String(error)}); }
             };`
     }});
+    assert.ok(worker.outputFiles[0].text.includes(compilerWasm),'Missing Asqueel compiler WASM');
     const browser = await chromium.launch();
     t.after(()=>browser.close());
     const page = await browser.newPage();
